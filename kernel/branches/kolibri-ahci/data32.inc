@@ -239,6 +239,10 @@ else if lang eq es_ES
   SYSLANG = 10
 else if lang eq ca_ES
   SYSLANG = 11
+else if lang eq zh_CN   ; Chinese (Simplified)
+  SYSLANG = 12
+else if lang eq ja_JP   ; Japanese
+  SYSLANG = 13
 else
   display 'unsupported language specified',13,10
 end if

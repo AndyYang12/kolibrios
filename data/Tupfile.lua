@@ -37,6 +37,7 @@ img_files = {
  {"3D/HOUSE.3DS", "common/3d/house.3ds"},
  {"File Managers/ICON2EXT.INI", "common/File Managers/icon2ext.ini"},
  {"FONTS/TAHOMA.KF", "common/fonts/tahoma.kf"},
+ {"FONTS/HZK12X16.SUB", SRC .. "/sys/fonts/HZK12X16.sub"},
  -- {"LIB/ICONV.OBJ", "common/lib/iconv.obj"},
  {"LIB/KMENU.OBJ", "common/lib/kmenu.obj"},
  {"LIB/PIXLIB.OBJ", "common/lib/pixlib.obj"},

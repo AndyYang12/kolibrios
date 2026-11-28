@@ -40,6 +40,10 @@ include "video/vga.inc"         ; VGA 16 color functions
 include "video/cursors.inc"
 include "video/framebuffer.inc"
 
+include "unicode/utf8dec.inc"     ; UTF-8 decoder
+include "unicode/cjkfont.inc"     ; manager of the 12x16 CJK fonts
+include "unicode/drawtext_cjk.inc"; rendering of UTF-8 text with CJK
+
 include "gui/window.inc"
 include "gui/event.inc"
 include "gui/font.inc"

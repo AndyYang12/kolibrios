@@ -26,7 +26,14 @@
   BTN_HEIGHT         = 26
   BTN_WIDTH          = 198 ; 178 for a small font
   TXT_Y              = (BTN_HEIGHT)/2-7
-  FONT_TYPE          = 0x90000000
+include "cjk_lang.inc"
+  if lang eq zh_CN
+    FONT_TYPE        = 0xB0000000    ; UTF-8, CJK characters are allowed
+  else if lang eq ja_JP
+    FONT_TYPE        = 0xB0000000    ; UTF-8, CJK characters are allowed
+  else
+    FONT_TYPE        = 0x90000000
+  end if
 
   PANEL_HEIGHT       = 20
   MENU_BOTTON_X_POS  = 10
@@ -477,7 +484,7 @@ align 4
 	jnz	.next_string
 	pop	eax
 
-	mov	ecx,40
+	mov	ecx,64
 	mov	al,'|'
 	cld
 	repne	scasb

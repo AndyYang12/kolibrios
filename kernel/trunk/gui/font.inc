@@ -189,7 +189,7 @@ deltaToScreen = 28
         dec     dword [esp]
         js      .done
         xor     eax, eax
-        call    utf8to16
+        call    utf8_decode_nolimit
         test    dword [esp + 24], 1 shl 31
         jnz     @f
         test    dword [esp + 24], 1 shl 29
@@ -200,6 +200,30 @@ deltaToScreen = 28
 .u8Still:
         cmp     eax, 1419
         jc      @f
+; the character is not part of the built in font, use the CJK font
+        call    cjk_glyph_find
+        test    eax, eax
+        jz      .cjk_missing
+; the glyph consists of an 8 pixel left half and a 4 pixel right half
+        mov     ebx, eax
+        pushd   esi edi 16
+        mov     esi, [esp+12+fontMultiplier]
+        call    drawChar
+        imul    esi, 8*4
+        pop     edi
+        pop     edi
+        add     edi, esi
+        add     ebx, 16
+        pushd   esi edi 16
+        mov     esi, [esp+12+fontMultiplier]
+        call    drawChar
+        imul    esi, 4*4
+        pop     edi
+        pop     edi
+        add     edi, esi
+        pop     esi
+        jmp     .drawUTF8
+.cjk_missing:
         xor     eax, eax
 @@:
         shl     eax, 4
