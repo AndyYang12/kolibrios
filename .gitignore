@@ -15,3 +15,12 @@ programs/cmm/menu/.gitignore
 /build-*/
 /*.config
 
+
+### build output of the CJK branch ###
+/data/kolibri.img
+/data/kolibri.raw
+/data/kolibri.iso
+/data/distribution_kit/
+/data/make_raw_command*_file
+/data/*/welcome.htm.kpack
+*.fas
